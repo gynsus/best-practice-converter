@@ -44,7 +44,7 @@ C:\Convert\best-practice-converter\.venv\Scripts\python.exe C:\Convert\best-prac
 | Getsy | `Getsy.xlsx` | Getsy.csv |
 | iDistribute | `iDistribute.xls` | iDistribute.csv |
 | Komus | `komus*.xlsx` (CSV-дубль игнорируется) | Komus.csv |
-| Marvel | `Marvel.xlsx` | Marvel.csv |
+| Marvel | `Marvel_Регуляр*.xlsx` (или `Marvel.xlsx`) | Marvel.csv |
 | Merlion | `Merlion*.xlsm` (Merlion.xlsm или Merlion_2.xlsm) | Merlion.csv |
 | MICS | `MICS.xlsx` | MICS.csv |
 | Netlab | `Price.xml` (или `NetlabPrice.xml`) | NetLab_XML.csv |

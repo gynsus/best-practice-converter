@@ -40,7 +40,7 @@ pricelists:
   - {name: Getsy,                match: "Getsy.xlsx",                  worker: getsy,         result: "Getsy.csv",               enabled: true}
   - {name: iDistribute,          match: "iDistribute.xls",             worker: idistribute,   result: "iDistribute.csv",         enabled: true}
   - {name: Komus,                match: "komus*.xlsx",                worker: komus,         result: "Komus.csv",             enabled: true}
-  - {name: Marvel,               match: "Marvel.xlsx",                 worker: marvel,        result: "Marvel.csv",              enabled: true}
+  - {name: Marvel,               match: ["Marvel_Регуляр*.xlsx", "Marvel.xlsx"], worker: marvel, result: "Marvel.csv",          enabled: true}
   - {name: Merlion,              match: "Merlion*.xlsm",                worker: merlion,       result: "Merlion.csv",           enabled: true}
   - {name: MICS,                 match: "MICS.xlsx",                   worker: mics,          result: "MICS.csv",                enabled: true}
   - {name: Netlab,               match: ["Price.xml", "NetlabPrice.xml"],             worker: netlab,        result: "NetLab_XML.csv",          enabled: true}
