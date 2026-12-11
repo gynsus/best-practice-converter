@@ -63,6 +63,16 @@ if (Test-Path $Dest) {
 } else {
     Copy-Item $src $Dest -Recurse
 }
+
+# Migrate the old default UNC paths without replacing local settings.
+$settingsPath = Join-Path $Dest "settings.yaml"
+$settings = [IO.File]::ReadAllText($settingsPath)
+$oldDevPath = '(?m)^([ \t]*(input|output|archive):[ \t]*[''"]?\\{2,4})dev\.best-practice\.ru(?=\\{1,2}\2[''"]?[ \t]*(?:#.*)?\r?$)'
+$updatedSettings = $settings -replace $oldDevPath, '${1}dev9.best-practice.ru'
+if ($updatedSettings -cne $settings) {
+    [IO.File]::WriteAllText($settingsPath, $updatedSettings)
+    Write-Host "Updated default UNC paths to dev9.best-practice.ru."
+}
 Write-Host "Code: $Dest"
 
 Write-Host "== 3/5 Virtual environment and dependencies =="

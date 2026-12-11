@@ -18,9 +18,9 @@
 # Пути каталогов. Windows: поддерживаются UNC-пути к сетевым папкам
 # (буква диска не требуется) — записывать в ОДИНАРНЫХ кавычках:
 dirs:
-  input:   '\\dev.best-practice.ru\input'
-  output:  '\\dev.best-practice.ru\output'
-  archive: '\\dev.best-practice.ru\archive'
+  input:   '\\dev9.best-practice.ru\input'
+  output:  '\\dev9.best-practice.ru\output'
+  archive: '\\dev9.best-practice.ru\archive'
 # Linux-вариант:
 #  input:   /home/sftpg/input
 #  output:  /home/sftpg/output

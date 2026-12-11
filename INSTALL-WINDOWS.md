@@ -1,7 +1,7 @@
 # Установка на Windows VPS (сетевые каталоги UNC)
 
 Каталоги input/output/archive подключены как сетевые папки
-`\\dev.best-practice.ru\{input,output,archive}` — буква диска НЕ нужна,
+`\\dev9.best-practice.ru\{input,output,archive}` — буква диска НЕ нужна,
 конвертер работает с UNC-путями напрямую (они уже прописаны в `settings.yaml`).
 
 ## Установка одной командой
@@ -15,7 +15,10 @@ powershell -ExecutionPolicy Bypass -c "iwr -useb https://raw.githubusercontent.c
 Скрипт: проверит/поставит Python 3.12 (winget), скачает код в
 `C:\Convert\best-practice-converter`, создаст venv, поставит зависимости и
 запустит `main.py --check` — проверку каталогов и сопоставления файлов.
-При обновлении кода локальный `settings.yaml` сохраняется.
+При обновлении сохраняются локальные `settings.yaml` и `email.yaml`.
+Установщик переводит стандартные пути `input`, `output` и `archive` со старого
+тестового сервера `dev.best-practice.ru` на `dev9.best-practice.ru`.
+Боевой запуск по-прежнему использует `--server best-practice.ru`.
 
 ## Проверка перед боевым запуском
 
@@ -71,7 +74,7 @@ C:\Convert\best-practice-converter\.venv\Scripts\python.exe C:\Convert\best-prac
 
 ## Запуск на боевом сервере (--server)
 
-По умолчанию каталоги берутся из `settings.yaml` (`\\dev.best-practice.ru`).
+По умолчанию каталоги берутся из `settings.yaml` (`\\dev9.best-practice.ru`).
 Параметр `--server HOST` перекрывает их на `\\HOST\{input,output,archive}`,
 сами настройки не меняются. Работает и у `run.cmd` (он пробрасывает аргументы),
 и у `--check`; в теме письма-отчёта такой прогон помечается `[HOST]`.
@@ -121,10 +124,10 @@ schtasks /Create /F /TN "PriceConverter" /SC MINUTE /MO 30 /TR "C:\Convert\best-
 ## Если сетевые папки требуют логин/пароль
 
 Если задача планировщика запускается под пользователем, у которого нет
-сохранённого доступа к `\\dev.best-practice.ru`, сохраните учётные данные:
+сохранённого доступа к `\\dev9.best-practice.ru`, сохраните учётные данные:
 
 ```powershell
-cmdkey /add:dev.best-practice.ru /user:ИМЯ /pass:ПАРОЛЬ
+cmdkey /add:dev9.best-practice.ru /user:ИМЯ /pass:ПАРОЛЬ
 ```
 
 (выполнить под тем же пользователем, от которого работает задача).
@@ -152,19 +155,19 @@ iwr -useb https://raw.githubusercontent.com/gynsus/best-practice-converter/main/
 
 ## Где смотреть результаты работы
 
-- Быстрая сводка: `\\dev.best-practice.ru\output\status.txt` — одна страница
+- Быстрая сводка: `\\dev9.best-practice.ru\output\status.txt` — одна страница
   текста о последнем прогоне; строка `RUNNING…` спустя долгое время после
   старта означает, что прогон оборвался аварийно;
-- Диагностика в браузере: `\\dev.best-practice.ru\output\report.html` —
+- Диагностика в браузере: `\\dev9.best-practice.ru\output\report.html` —
   таблица последнего прогона со статусами + история прогонов;
-- Результаты: `\\dev.best-practice.ru\output` (CSV + `done.txt`);
-- Архив: `\\dev.best-practice.ru\archive\ГГГГ.ММ.ДД\<N>\` — папка на каждый
+- Результаты: `\\dev9.best-practice.ru\output` (CSV + `done.txt`);
+- Архив: `\\dev9.best-practice.ru\archive\ГГГГ.ММ.ДД\<N>\` — папка на каждый
   запуск (N = 1, 2, … за день) с подпапками:
   `Input\` — обработанные исходники и ready.txt; `Output\` — копии CSV этого
   прогона; `Log\` — `run_*.log` (подробный лог с трейсбеками) и
   `run_report_*.csv` (пишется построчно по ходу прогона — при обрыве заполнен
   до места падения);
-- История всех прогонов: `\\dev.best-practice.ru\archive\history.csv`;
+- История всех прогонов: `\\dev9.best-practice.ru\archive\history.csv`;
 - Ранние фатальные ошибки (до создания лога):
   `C:\Convert\best-practice-converter\launcher.log`.
 
